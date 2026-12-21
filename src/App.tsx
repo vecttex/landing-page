@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Sobre from "./pages/Sobre";
 import Servicos from "./pages/Servicos";
 import Contato from "./pages/Contato";
+import Pay from "./pages/Pay";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -21,6 +22,11 @@ export default function App() {
         />
         <Route path="*" element={<NotFound />} />
       </Route>
+      {/* Página escondida de pagamento: sem link no site principal,
+          o endereço /pay é enviado só para quem vai assinar.
+          Fica fora do Layout de propósito — sem header, sem footer,
+          só o símbolo da Vecttex (sem link para a home). */}
+      <Route path="/pay" element={<Pay />} />
     </Routes>
   );
 }
