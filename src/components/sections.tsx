@@ -271,7 +271,7 @@ export function WhatsAppSupport() {
           <motion.div
             initial={{ opacity: 0, y: 40, rotate: -4 }}
             whileInView={{ opacity: 1, y: 0, rotate: -2.5 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
             <ChatMockup />
