@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Sobre from "./pages/Sobre";
 import Servicos from "./pages/Servicos";
 import Contato from "./pages/Contato";
+import Pay from "./pages/Pay";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -14,6 +15,9 @@ export default function App() {
         <Route path="/sobre" element={<Sobre />} />
         <Route path="/servicos" element={<Servicos />} />
         <Route path="/contato" element={<Contato />} />
+        {/* Página escondida de pagamento: sem link no site principal,
+            o endereço /pay é enviado só para quem vai assinar. */}
+        <Route path="/pay" element={<Pay />} />
         {/* O processo passou a ser uma seção de Serviços — links antigos seguem válidos */}
         <Route
           path="/processo"
