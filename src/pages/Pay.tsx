@@ -3,7 +3,7 @@ import { Eyebrow, GlowOrb, Reveal } from "../components/ui";
 import { LogoMark } from "../components/Logo";
 import { DocumentMeta } from "../components/DocumentMeta";
 import { WhatsAppGlyph } from "../components/WhatsAppFab";
-import { waLink } from "../config/site";
+import { SITE, waLink } from "../config/site";
 
 /* -------------------------------------------------------------------------
  * Página escondida de pagamento (/pay).
@@ -186,12 +186,19 @@ export default function Pay() {
   return (
     <div className="relative min-h-screen bg-ink">
       <DocumentMeta />
-      {/* Barra preta do topo igual à do site, mas sem navegação: só o
-          símbolo da Vecttex (sem link — clicar não leva para a home) e o
-          botão de WhatsApp. Sem footer. */}
+      {/* Barra preta do topo igual à do site, mas sem navegação: só a
+          assinatura da Vecttex — símbolo + nome (sem link — clicar não
+          leva para a home) — e o botão de WhatsApp. Sem footer. */}
       <header className="fixed inset-x-0 top-0 z-[60] border-b border-line/70 bg-ink/80 backdrop-blur-xl">
         <div className="mx-auto flex h-[84px] w-full max-w-[1200px] items-center justify-between px-5 sm:px-8">
-          <LogoMark className="h-[53px] w-auto" />
+          <span className="flex items-center gap-[3px]" aria-label={SITE.name}>
+            <LogoMark className="h-[53px] w-auto" />
+            <img
+              src={SITE.wordmark.dark}
+              alt={SITE.name}
+              className="h-[28px] w-auto"
+            />
+          </span>
           <a
             href={waLink(
               "Olá! Vim pela página de planos da Vecttex e quero falar sobre a assinatura do meu site.",
