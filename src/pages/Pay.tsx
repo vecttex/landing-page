@@ -2,6 +2,8 @@ import { ArrowRight, Check, X } from "lucide-react";
 import { Eyebrow, GlowOrb, Reveal } from "../components/ui";
 import { LogoMark } from "../components/Logo";
 import { DocumentMeta } from "../components/DocumentMeta";
+import { WhatsAppGlyph } from "../components/WhatsAppFab";
+import { waLink } from "../config/site";
 
 /* -------------------------------------------------------------------------
  * Página escondida de pagamento (/pay).
@@ -184,12 +186,26 @@ export default function Pay() {
   return (
     <div className="relative min-h-screen bg-ink">
       <DocumentMeta />
-      {/* Sem header/footer do site: só o símbolo da Vecttex no topo,
-          sem link — clicar nele não leva para a home. */}
-      <header className="relative flex justify-center px-5 pt-10 sm:px-8 md:pt-14">
-        <LogoMark className="h-14 w-auto" />
+      {/* Barra preta do topo igual à do site, mas sem navegação: só o
+          símbolo da Vecttex (sem link — clicar não leva para a home) e o
+          botão de WhatsApp. Sem footer. */}
+      <header className="fixed inset-x-0 top-0 z-[60] border-b border-line/70 bg-ink/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-[84px] w-full max-w-[1200px] items-center justify-between px-5 sm:px-8">
+          <LogoMark className="h-[53px] w-auto" />
+          <a
+            href={waLink(
+              "Olá! Vim pela página de planos da Vecttex e quero falar sobre a assinatura do meu site.",
+            )}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-wa px-5 py-2.5 text-[13px] font-semibold text-on-wa transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98]"
+          >
+            <WhatsAppGlyph className="h-4 w-4" />
+            WhatsApp
+          </a>
+        </div>
       </header>
-      <section className="relative overflow-hidden px-5 pb-20 pt-12 sm:px-8 md:pb-28 md:pt-16">
+      <section className="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pb-28 md:pt-44">
         <div className="grid-lines mask-fade-b absolute inset-0 opacity-50" />
         <GlowOrb className="-top-40 left-1/2 -translate-x-1/2" size={680} />
         <div className="relative mx-auto w-full max-w-[980px]">
