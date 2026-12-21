@@ -1,5 +1,7 @@
 import { ArrowRight, Check, X } from "lucide-react";
 import { Eyebrow, GlowOrb, Reveal } from "../components/ui";
+import { LogoMark } from "../components/Logo";
+import { DocumentMeta } from "../components/DocumentMeta";
 
 /* -------------------------------------------------------------------------
  * Página escondida de pagamento (/pay).
@@ -180,10 +182,17 @@ function CardPlano({ plano, delay }: { plano: Plano; delay: number }) {
 
 export default function Pay() {
   return (
-    <section className="relative overflow-hidden px-5 pb-20 pt-[120px] sm:px-8 md:pb-28 md:pt-[150px]">
-      <div className="grid-lines mask-fade-b absolute inset-0 opacity-50" />
-      <GlowOrb className="-top-40 left-1/2 -translate-x-1/2" size={680} />
-      <div className="relative mx-auto w-full max-w-[980px]">
+    <div className="relative min-h-screen bg-ink">
+      <DocumentMeta />
+      {/* Sem header/footer do site: só o símbolo da Vecttex no topo,
+          sem link — clicar nele não leva para a home. */}
+      <header className="relative flex justify-center px-5 pt-10 sm:px-8 md:pt-14">
+        <LogoMark className="h-14 w-auto" />
+      </header>
+      <section className="relative overflow-hidden px-5 pb-20 pt-12 sm:px-8 md:pb-28 md:pt-16">
+        <div className="grid-lines mask-fade-b absolute inset-0 opacity-50" />
+        <GlowOrb className="-top-40 left-1/2 -translate-x-1/2" size={680} />
+        <div className="relative mx-auto w-full max-w-[980px]">
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
             <Eyebrow>Planos Vecttex</Eyebrow>
@@ -201,12 +210,13 @@ export default function Pay() {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
-          {PLANOS.map((plano, i) => (
-            <CardPlano key={plano.id} plano={plano} delay={0.08 + i * 0.08} />
-          ))}
+          <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
+            {PLANOS.map((plano, i) => (
+              <CardPlano key={plano.id} plano={plano} delay={0.08 + i * 0.08} />
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
