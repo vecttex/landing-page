@@ -18,10 +18,9 @@ import { SITE, waLink } from "../config/site";
  * trecho da página precisa mudar.
  * ---------------------------------------------------------------------- */
 const LINKS_ASSINATURA = {
-  // Essencial tem dois links no Asaas: a entrada (cobrança única de
-  // R$ 997) é paga agora; o link da mensalidade (assinatura de
-  // R$ 97/mês) é enviado ao cliente no WhatsApp perto do segundo mês,
-  // para a primeira mensalidade não cair junto com a entrada.
+  // Essencial tem dois links no Asaas, pagos em sequência na mesma
+  // janela: primeiro a entrada (cobrança única de R$ 997) e logo em
+  // seguida a ativação da mensalidade (assinatura de R$ 97/mês).
   essencialEntrada: "https://www.asaas.com/000/c/3ytz0i6er2y745b5",
   essencialMensalidade: "https://www.asaas.com/000/c/589fcsq3lnbiq0yc",
   completo: "https://www.asaas.com/000/c/q3bsunjcmwm6if1h",
@@ -88,6 +87,7 @@ const PLANOS: Plano[] = [
 
 function BotaoAssinar({ plano }: { plano: Plano }) {
   const [aberto, setAberto] = useState(false);
+  const [passo, setPasso] = useState<1 | 2>(1);
   const cls =
     "group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[14px] font-semibold tracking-[-0.01em] transition-all duration-300";
   const rotulo = `Assinar o ${plano.nome.replace("Plano ", "")}`;
@@ -110,7 +110,10 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
     <>
       <button
         type="button"
-        onClick={() => setAberto(true)}
+        onClick={() => {
+          setPasso(1);
+          setAberto(true);
+        }}
         className={`${cls} btn-glow bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
       >
         {rotulo}
@@ -145,8 +148,14 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
 
             <ol className="mt-6 space-y-5">
               <li className="flex gap-4">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-bold text-on-accent">
-                  1
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
+                    passo === 1
+                      ? "bg-accent text-on-accent"
+                      : "border border-line-2 text-muted"
+                  }`}
+                >
+                  {passo === 1 ? "1" : <Check className="h-3.5 w-3.5" strokeWidth={3} />}
                 </span>
                 <div>
                   <p className="text-[15px] font-semibold text-fg">
@@ -159,32 +168,59 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
                 </div>
               </li>
               <li className="flex gap-4">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line-2 text-[13px] font-bold text-muted">
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
+                    passo === 2
+                      ? "bg-accent text-on-accent"
+                      : "border border-line-2 text-muted"
+                  }`}
+                >
                   2
                 </span>
                 <div>
                   <p className="text-[15px] font-semibold text-fg">
-                    Mensalidade de R$ 97/mês, a partir do segundo mês
+                    Mensalidade de R$ 97/mês para manter o site no ar
                   </p>
                   <p className="mt-1 text-[14px] leading-relaxed text-muted">
-                    Mantém o site no ar, com hospedagem e domínio inclusos.
-                    Perto do vencimento, a gente te envia o link da
-                    mensalidade no WhatsApp. No primeiro mês você paga só
-                    a entrada.
+                    Com hospedagem e domínio inclusos. Depois de pagar a
+                    entrada, ative a mensalidade aqui mesmo para deixar
+                    tudo pronto.
                   </p>
                 </div>
               </li>
             </ol>
 
-            <a
-              href={LINKS_ASSINATURA.essencialEntrada}
-              target="_blank"
-              rel="noreferrer"
-              className={`${cls} btn-glow mt-7 bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
-            >
-              Pagar a entrada de R$ 997
-              <ArrowRight className="h-4 w-4" />
-            </a>
+            {passo === 1 ? (
+              <a
+                href={LINKS_ASSINATURA.essencialEntrada}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setPasso(2)}
+                className={`${cls} btn-glow mt-7 bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
+              >
+                Passo 1: pagar a entrada de R$ 997
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            ) : (
+              <>
+                <a
+                  href={LINKS_ASSINATURA.essencialMensalidade}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${cls} btn-glow mt-7 bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
+                >
+                  Passo 2: ativar a mensalidade de R$ 97/mês
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPasso(1)}
+                  className="mt-3 w-full text-center text-[13px] text-muted underline-offset-4 transition hover:text-fg hover:underline"
+                >
+                  Voltar para o passo 1
+                </button>
+              </>
+            )}
             <p className="mt-3 text-center text-[12.5px] text-muted">
               Pagamento seguro processado pelo Asaas.
             </p>
