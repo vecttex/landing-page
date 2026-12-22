@@ -88,7 +88,8 @@ const PLANOS: Plano[] = [
 
 function BotaoAssinar({ plano }: { plano: Plano }) {
   const [aberto, setAberto] = useState(false);
-  const [passo, setPasso] = useState<1 | 2>(1);
+  const [passo, setPasso] = useState<1 | 2 | 3>(1);
+  const [aprovado, setAprovado] = useState(false);
   const cls =
     "group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[14px] font-semibold tracking-[-0.01em] transition-all duration-300";
   const rotulo = `Assinar o ${plano.nome.replace("Plano ", "")}`;
@@ -113,6 +114,7 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
         type="button"
         onClick={() => {
           setPasso(1);
+          setAprovado(false);
           setAberto(true);
         }}
         className={`${cls} btn-glow bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
@@ -148,6 +150,7 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
               </button>
             </div>
 
+            {passo !== 3 && (
             <ol className="mt-6 space-y-5">
               <li className="flex gap-4">
                 <span
@@ -191,6 +194,55 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
                 </div>
               </li>
             </ol>
+            )}
+
+            {passo === 3 &&
+              (aprovado ? (
+                <div className="mt-8 flex flex-col items-center text-center">
+                  <style>{`@keyframes vt-pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes vt-draw{to{stroke-dashoffset:0}}`}</style>
+                  <span
+                    className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-on-accent"
+                    style={{ animation: "vt-pop .55s cubic-bezier(.22,1,.36,1) both" }}
+                  >
+                    <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 12.5l5 5L20 6.5" strokeDasharray={24} strokeDashoffset={24} style={{ animation: "vt-draw .5s .25s ease forwards" }} />
+                    </svg>
+                  </span>
+                  <p className="mt-5 font-display text-xl font-semibold text-fg">
+                    Pagamento aprovado!
+                  </p>
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted">
+                    Plano Essencial ativado. A gente já começa a colocar o
+                    seu site no ar e te chama no WhatsApp.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setAberto(false)}
+                    className={`${cls} btn-glow mt-7 bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
+                  >
+                    Fechar
+                  </button>
+                </div>
+              ) : (
+                <div className="mt-8 flex flex-col items-center text-center">
+                  <span className="h-10 w-10 animate-spin rounded-full border-[3px] border-line-2 border-t-accent" />
+                  <p className="mt-5 text-[15px] font-semibold text-fg">
+                    Aguardando a confirmação do pagamento…
+                  </p>
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted">
+                    Terminou de pagar a mensalidade na aba do Asaas? Volta
+                    aqui e confirma.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setAprovado(true)}
+                    className={`${cls} btn-glow mt-7 bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
+                  >
+                    Já paguei
+                    <Check className="h-4 w-4" strokeWidth={3} />
+                  </button>
+                </div>
+              ))}
 
             {passo === 1 ? (
               <a
@@ -203,12 +255,13 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
                 Passo 1: pagar a entrada de R$ 997
                 <ArrowRight className="h-4 w-4" />
               </a>
-            ) : (
+            ) : passo === 2 ? (
               <>
                 <a
                   href={LINKS_ASSINATURA.essencialMensalidade}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => setPasso(3)}
                   className={`${cls} btn-glow mt-7 bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
                 >
                   Passo 2: ativar a mensalidade de R$ 97/mês
@@ -222,7 +275,7 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
                   Voltar para o passo 1
                 </button>
               </>
-            )}
+            ) : null}
             <p className="mt-3 text-center text-[12.5px] text-muted">
               Pagamento seguro processado pelo Asaas.
             </p>
