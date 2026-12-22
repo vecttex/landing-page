@@ -18,7 +18,7 @@ import { SITE, waLink } from "../config/site";
  * ---------------------------------------------------------------------- */
 const LINKS_ASSINATURA = {
   essencial: "",
-  completo: "https://www.asaas.com/000/c/hezwm21dbw1n1fqh",
+  completo: "https://www.asaas.com/000/c/q3bsunjcmwm6if1h",
 } as const;
 
 type Item = { texto: string; incluso: boolean };
