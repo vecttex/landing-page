@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
 import { Eyebrow, GlowOrb, Reveal } from "../components/ui";
 import { LogoMark } from "../components/Logo";
@@ -17,7 +18,12 @@ import { SITE, waLink } from "../config/site";
  * trecho da página precisa mudar.
  * ---------------------------------------------------------------------- */
 const LINKS_ASSINATURA = {
-  essencial: "",
+  // Essencial tem dois links no Asaas: a entrada (cobrança única de
+  // R$ 997) é paga agora; o link da mensalidade (assinatura de
+  // R$ 97/mês) é enviado ao cliente no WhatsApp perto do segundo mês,
+  // para a primeira mensalidade não cair junto com a entrada.
+  essencialEntrada: "https://www.asaas.com/000/c/3ytz0i6er2y745b5",
+  essencialMensalidade: "https://www.asaas.com/000/c/589fcsq3lnbiq0yc",
   completo: "https://www.asaas.com/000/c/q3bsunjcmwm6if1h",
 } as const;
 
@@ -36,7 +42,7 @@ const ITENS_BASE: Item[] = [
 ];
 
 type Plano = {
-  id: keyof typeof LINKS_ASSINATURA;
+  id: "essencial" | "completo";
   nome: string;
   precoAntigo: string;
   preco: string;
@@ -81,34 +87,111 @@ const PLANOS: Plano[] = [
 ];
 
 function BotaoAssinar({ plano }: { plano: Plano }) {
-  const link = LINKS_ASSINATURA[plano.id];
+  const [aberto, setAberto] = useState(false);
   const cls =
     "group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[14px] font-semibold tracking-[-0.01em] transition-all duration-300";
+  const rotulo = `Assinar o ${plano.nome.replace("Plano ", "")}`;
 
-  if (!link) {
+  if (plano.id === "completo") {
     return (
-      <button
-        type="button"
-        disabled
-        aria-disabled="true"
-        className={`${cls} cursor-not-allowed bg-accent/40 text-on-accent/70`}
+      <a
+        href={LINKS_ASSINATURA.completo}
+        target="_blank"
+        rel="noreferrer"
+        className={`${cls} btn-glow bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
       >
-        Assinar o {plano.nome.replace("Plano ", "")}
-        <ArrowRight className="h-4 w-4" />
-      </button>
+        {rotulo}
+        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+      </a>
     );
   }
 
   return (
-    <a
-      href={link}
-      target="_blank"
-      rel="noreferrer"
-      className={`${cls} btn-glow bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
-    >
-      Assinar o {plano.nome.replace("Plano ", "")}
-      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-    </a>
+    <>
+      <button
+        type="button"
+        onClick={() => setAberto(true)}
+        className={`${cls} btn-glow bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
+      >
+        {rotulo}
+        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+      </button>
+
+      {aberto && (
+        <div
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/70 p-4 backdrop-blur-sm sm:items-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Como funciona o Plano Essencial"
+          onClick={() => setAberto(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-[28px] border border-line bg-surface p-7 shadow-2xl sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+                Plano Essencial
+              </h3>
+              <button
+                type="button"
+                onClick={() => setAberto(false)}
+                aria-label="Fechar"
+                className="rounded-full border border-line p-1.5 text-muted transition hover:text-fg"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <ol className="mt-6 space-y-5">
+              <li className="flex gap-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-bold text-on-accent">
+                  1
+                </span>
+                <div>
+                  <p className="text-[15px] font-semibold text-fg">
+                    Entrada de R$ 997, uma única vez
+                  </p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-muted">
+                    É o valor do seu site profissional. Pague agora pelo
+                    Pix, boleto ou cartão.
+                  </p>
+                </div>
+              </li>
+              <li className="flex gap-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line-2 text-[13px] font-bold text-muted">
+                  2
+                </span>
+                <div>
+                  <p className="text-[15px] font-semibold text-fg">
+                    Mensalidade de R$ 97/mês, a partir do segundo mês
+                  </p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-muted">
+                    Mantém o site no ar, com hospedagem e domínio inclusos.
+                    Perto do vencimento, a gente te envia o link da
+                    mensalidade no WhatsApp. No primeiro mês você paga só
+                    a entrada.
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <a
+              href={LINKS_ASSINATURA.essencialEntrada}
+              target="_blank"
+              rel="noreferrer"
+              className={`${cls} btn-glow mt-7 bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
+            >
+              Pagar a entrada de R$ 997
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <p className="mt-3 text-center text-[12.5px] text-muted">
+              Pagamento seguro processado pelo Asaas.
+            </p>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
