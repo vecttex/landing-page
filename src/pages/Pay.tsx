@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Check, X } from "lucide-react";
-import { Eyebrow, GlowOrb, Reveal } from "../components/ui";
+import { Eyebrow, GlowOrb } from "../components/ui";
 import { LogoMark } from "../components/Logo";
 import { DocumentMeta } from "../components/DocumentMeta";
 import { WhatsAppGlyph } from "../components/WhatsAppFab";
@@ -236,7 +236,7 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
 
 function CardPlano({ plano, delay }: { plano: Plano; delay: number }) {
   return (
-    <Reveal delay={delay} className="h-full">
+    <div className="h-full">
       <article
         className={`relative flex h-full flex-col rounded-[28px] border p-7 transition-all duration-500 hover:-translate-y-1 sm:p-9 ${
           plano.destaque
@@ -300,7 +300,7 @@ function CardPlano({ plano, delay }: { plano: Plano; delay: number }) {
           <BotaoAssinar plano={plano} />
         </div>
       </article>
-    </Reveal>
+    </div>
   );
 }
 
@@ -339,20 +339,20 @@ export default function Pay() {
         <GlowOrb className="-top-40 left-1/2 -translate-x-1/2" size={680} />
         <div className="relative mx-auto w-full max-w-[980px]">
         <div className="mx-auto max-w-2xl text-center">
-          <Reveal>
+          <div>
             <Eyebrow>Planos Vecttex</Eyebrow>
-          </Reveal>
-          <Reveal delay={0.06}>
+          </div>
+          <div>
             <h1 className="mt-5 font-display text-[clamp(2rem,5vw,3.35rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-fg">
               Escolha o plano do seu site
             </h1>
-          </Reveal>
-          <Reveal delay={0.12}>
+          </div>
+          <div>
             <p className="mt-5 text-[15.5px] leading-relaxed text-muted md:text-base">
               Assine o plano que combina com a sua empresa e a gente coloca o
               seu site no ar, no seu domínio.
             </p>
-          </Reveal>
+          </div>
         </div>
 
           <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
