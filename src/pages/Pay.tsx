@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, Check, X } from "lucide-react";
 import { Eyebrow, GlowOrb, Reveal } from "../components/ui";
 import { LogoMark } from "../components/Logo";
@@ -120,7 +121,8 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
         <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
       </button>
 
-      {aberto && (
+      {aberto &&
+        createPortal(
         <div
           className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/70 p-4 backdrop-blur-sm sm:items-center"
           role="dialog"
@@ -225,8 +227,9 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
               Pagamento seguro processado pelo Asaas.
             </p>
           </div>
-        </div>
-      )}
+        </div>,
+        document.body,
+        )}
     </>
   );
 }
