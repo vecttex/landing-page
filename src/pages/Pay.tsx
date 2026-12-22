@@ -126,16 +126,17 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
       {aberto &&
         createPortal(
         <div
-          className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/70 p-4 backdrop-blur-sm sm:items-center"
+          className={`fixed inset-0 z-[70] flex items-end justify-center p-4 sm:items-center ${aprovado ? "bg-ink/55 backdrop-blur-xl" : "bg-ink/70 backdrop-blur-sm"}`}
           role="dialog"
           aria-modal="true"
           aria-label="Como funciona o Plano Essencial"
           onClick={() => setAberto(false)}
         >
           <div
-            className="w-full max-w-md rounded-[28px] border border-line bg-surface p-7 shadow-2xl sm:p-8"
+            className={aprovado ? "contents" : "w-full max-w-md rounded-[28px] border border-line bg-surface p-7 shadow-2xl sm:p-8"}
             onClick={(e) => e.stopPropagation()}
           >
+            {!aprovado && (
             <div className="flex items-start justify-between gap-4">
               <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
                 Plano Essencial
@@ -149,6 +150,7 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
                 <X className="h-4 w-4" />
               </button>
             </div>
+            )}
 
             {passo !== 3 && (
             <ol className="mt-6 space-y-5">
@@ -198,27 +200,32 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
 
             {passo === 3 &&
               (aprovado ? (
-                <div className="mt-8 flex flex-col items-center text-center">
-                  <style>{`@keyframes vt-pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes vt-draw{to{stroke-dashoffset:0}}`}</style>
-                  <span
-                    className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-on-accent"
-                    style={{ animation: "vt-pop .55s cubic-bezier(.22,1,.36,1) both" }}
-                  >
-                    <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M4 12.5l5 5L20 6.5" strokeDasharray={24} strokeDashoffset={24} style={{ animation: "vt-draw .5s .25s ease forwards" }} />
-                    </svg>
-                  </span>
-                  <p className="mt-5 font-display text-xl font-semibold text-fg">
+                <div className="fixed inset-0 z-[80] flex flex-col items-center justify-center px-6 text-center">
+                  <style>{`@keyframes vt-pop{0%{transform:scale(0) rotate(-14deg);opacity:0}55%{transform:scale(1.18) rotate(3deg);opacity:1}75%{transform:scale(.94)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes vt-draw{to{stroke-dashoffset:0}}@keyframes vt-ring{0%{transform:scale(.65);opacity:.55}100%{transform:scale(1.9);opacity:0}}@keyframes vt-up{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}`}</style>
+                  <div className="relative flex items-center justify-center">
+                    <span className="absolute h-32 w-32 rounded-full border-4 border-green-400" style={{ animation: "vt-ring 1.1s .15s ease-out both" }} />
+                    <span className="absolute h-32 w-32 rounded-full border-4 border-green-400" style={{ animation: "vt-ring 1.1s .45s ease-out both" }} />
+                    <span
+                      className="flex h-32 w-32 items-center justify-center rounded-full bg-green-500 shadow-[0_24px_70px_-12px_rgba(34,197,94,0.75)]"
+                      style={{ animation: "vt-pop .7s cubic-bezier(.22,1,.36,1) both" }}
+                    >
+                      <svg viewBox="0 0 24 24" className="h-16 w-16" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M4 12.5l5 5L20 6.5" strokeDasharray={24} strokeDashoffset={24} style={{ animation: "vt-draw .55s .35s ease forwards" }} />
+                      </svg>
+                    </span>
+                  </div>
+                  <p className="mt-9 font-display text-3xl font-semibold tracking-[-0.02em] text-white drop-shadow-lg" style={{ animation: "vt-up .6s .45s ease both" }}>
                     Pagamento aprovado!
                   </p>
-                  <p className="mt-2 text-[14px] leading-relaxed text-muted">
+                  <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/85 drop-shadow" style={{ animation: "vt-up .6s .6s ease both" }}>
                     Plano Essencial ativado. A gente já começa a colocar o
                     seu site no ar e te chama no WhatsApp.
                   </p>
                   <button
                     type="button"
                     onClick={() => setAberto(false)}
-                    className={`${cls} btn-glow mt-7 bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
+                    className="mt-9 inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-8 py-3.5 text-[14px] font-semibold text-ink shadow-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
+                    style={{ animation: "vt-up .6s .75s ease both" }}
                   >
                     Fechar
                   </button>
@@ -276,9 +283,11 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
                 </button>
               </>
             ) : null}
-            <p className="mt-3 text-center text-[12.5px] text-muted">
-              Pagamento seguro processado pelo Asaas.
-            </p>
+            {!aprovado && (
+              <p className="mt-3 text-center text-[12.5px] text-muted">
+                Pagamento seguro processado pelo Asaas.
+              </p>
+            )}
           </div>
         </div>,
         document.body,
