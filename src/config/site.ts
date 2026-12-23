@@ -13,8 +13,8 @@ export const SITE = {
      aparece em português em todos os idiomas, sempre em caixa alta e
      entrelinha ampla. */
   slogan: "Conexão. Inovação. Tecnologia.",
-  whatsappNumber: "5551981061315",
-  whatsappDisplay: "+55 (51) 98106-1315",
+  whatsappNumber: "5551980652003",
+  whatsappDisplay: "+55 (51) 98065-2003",
   email: "contato@vecttex.com.br",
   wordmark: {
     dark: "/brand/logotipo-branco-ouro.svg",
