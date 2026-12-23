@@ -32,7 +32,6 @@ export const NAV_ITEMS = [
   { id: "home", to: "/" },
   { id: "about", to: "/sobre" },
   { id: "services", to: "/servicos" },
-  { id: "contact", to: "/contato" },
 ] as const;
 
 /* ---------------------------------------------------------------- */
@@ -96,11 +95,11 @@ export const PROJECT_TYPE_IMAGE: Record<string, string> = {
 
 export const TEAM_PHOTO = "/img/equipe.jpg";
 
-/* Destino dos três cards no fim da página Sobre. */
+/* Destino dos cards no fim da página Sobre. O card "contact" não tem
+   rota: ele abre a janelinha de orçamento (ver Sobre.tsx). */
 export const ABOUT_LINK_TO: Record<string, string> = {
   services: "/servicos",
   process: "/servicos#processo",
-  contact: "/contato",
 };
 
 /* Quem fala cada mensagem do mockup de conversa — estrutura, não texto.

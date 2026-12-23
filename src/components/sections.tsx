@@ -18,6 +18,7 @@ import { Icon } from "./Icon";
 import { RichText } from "./RichText";
 import { ChatMockup } from "./Mockups";
 import { WhatsAppGlyph } from "./WhatsAppFab";
+import { useQuote } from "./quote-context";
 
 /* ---------------------------------------------------------------- */
 
@@ -391,6 +392,7 @@ export function FaqSection() {
 
 export function CTASection() {
   const { t } = useTranslation();
+  const { openQuote } = useQuote();
 
   return (
     <Section className="pb-28">
@@ -422,7 +424,7 @@ export function CTASection() {
                 <WhatsAppGlyph className="h-4.5 w-4.5" />
                 {t("common.talkOnWhatsapp")}
               </Button>
-              <Button to="/contato" variant="ghost">
+              <Button onClick={openQuote} variant="ghost">
                 {t("common.sendProject")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
@@ -438,22 +440,24 @@ export function CTASection() {
 
 export function LinkCard({
   to,
+  onClick,
   label,
   title,
   desc,
 }: {
-  to: string;
+  /* Sem `to`, o card vira botão — é o caso do card de orçamento do
+     Sobre, que abre a janelinha em vez de navegar. */
+  to?: string;
+  onClick?: () => void;
   label: string;
   title: string;
   desc: string;
 }) {
   const { t } = useTranslation();
-
-  return (
-    <Link
-      to={to}
-      className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-surface/40 p-7 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface"
-    >
+  const cls =
+    "group flex h-full w-full flex-col justify-between rounded-2xl border border-line bg-surface/40 p-7 text-left transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface";
+  const content = (
+    <>
       <div>
         <span className="font-label text-[10px] uppercase tracking-[0.2em] text-gold-soft">
           {label}
@@ -467,6 +471,19 @@ export function LinkCard({
         {t("common.seeMore")}
         <ArrowUpRight className="h-4 w-4 text-gold-text transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
       </span>
-    </Link>
+    </>
+  );
+
+  if (to) {
+    return (
+      <Link to={to} className={cls}>
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" onClick={onClick} className={cls}>
+      {content}
+    </button>
   );
 }

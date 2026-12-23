@@ -5,9 +5,11 @@ import { BrowserMockup } from "../components/Mockups";
 import { RichText } from "../components/RichText";
 import { Icon } from "../components/Icon";
 import { ABOUT_LINK_TO, PRINCIPLE_ICON } from "../config/site";
+import { useQuote } from "../components/quote-context";
 
 export default function Sobre() {
   const { t } = useTranslation();
+  const { openQuote } = useQuote();
   const paragraphs = t("about.manifesto.paragraphs", { returnObjects: true });
   const principles = t("about.principles.items", { returnObjects: true });
   const links = t("about.links", { returnObjects: true });
@@ -100,6 +102,7 @@ export default function Sobre() {
             <Reveal key={link.id} delay={i * 0.08}>
               <LinkCard
                 to={ABOUT_LINK_TO[link.id]}
+                onClick={link.id === "contact" ? openQuote : undefined}
                 label={link.label}
                 title={link.title}
                 desc={link.desc}

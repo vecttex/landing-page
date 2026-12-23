@@ -27,7 +27,6 @@ export const esES: Resources = {
     home: "Inicio",
     about: "Sobre nosotros",
     services: "Servicios",
-    contact: "Contacto",
   },
   common: {
     requestQuote: "Solicitar presupuesto",
@@ -178,9 +177,9 @@ export const esES: Resources = {
       },
       {
         id: "contact",
-        label: "Contacto",
-        title: "Hablemos",
-        desc: "Cuéntanos qué necesitas y recibe una respuesta de nuestro equipo por WhatsApp.",
+        label: "Presupuesto",
+        title: "Solicita un presupuesto",
+        desc: "Responde cuatro preguntas rápidas y recibe una respuesta de nuestro equipo por WhatsApp.",
       },
     ],
   },
@@ -371,58 +370,149 @@ export const esES: Resources = {
         { id: "support", q: "¿Cómo funciona el soporte?", a: "El soporte se realiza por WhatsApp, de forma directa y personal. Hablas con nuestro equipo para resolver dudas y seguir el proyecto durante el desarrollo y después de la entrega." },
         { id: "materials", q: "¿Necesito tener el logotipo y las fotos listos para empezar?", a: "No es obligatorio. Cuanto más material tengas, más rápido avanzará el proyecto, pero si todavía no lo tienes, te orientaremos sobre qué producir y avanzaremos con lo disponible." },
         { id: "apps", q: "¿Desarrollan aplicaciones?", a: "Sí, la aplicación móvil es un servicio adicional. Las funcionalidades se definen junto con el cliente después de entender las necesidades del proyecto." },
-        { id: "quote", q: "¿Cómo solicito un presupuesto?", a: "Escríbenos por WhatsApp o completa el formulario de la página de contacto. Cuando entendamos el alcance de tu proyecto, te enviaremos todas las condiciones directamente." },
+        { id: "quote", q: "¿Cómo solicito un presupuesto?", a: "Escríbenos por WhatsApp o toca Solicitar presupuesto y responde cuatro preguntas rápidas. Cuando entendamos el alcance de tu proyecto, te enviaremos todas las condiciones directamente." },
       ],
     },
   },
   /* ------------------------------------------------------------------ */
-  /*  CONTACT                                                           */
+  /*  PRESUPUESTO — ventana por etapas (components/QuoteModal.tsx).     */
+  /*  Reemplaza la antigua página de contacto: preguntas fáciles        */
+  /*  primero, datos personales al final, resumen y envío por WhatsApp. */
   /* ------------------------------------------------------------------ */
-  contactPage: {
-    hero: {
-      eyebrow: "Contacto",
-      title: "Hablemos sobre <accent>tu proyecto.</accent>",
-      lead: "Cuéntanos un poco sobre tu negocio y lo que necesitas. Nuestro equipo responde por WhatsApp con atención cercana y directa.",
+  quote: {
+    ariaLabel: "Solicitar presupuesto",
+    steps: [
+      { id: "project", label: "Proyecto" },
+      { id: "profile", label: "Perfil" },
+      { id: "deadline", label: "Plazo" },
+      { id: "about", label: "Sobre" },
+      { id: "details", label: "Datos" },
+    ],
+    project: {
+      title: "¿Qué tipo de proyecto necesitas?",
+      lead: "Elige el formato más cercano a lo que imaginas. Si no lo sabes, lo descubrimos juntos.",
+      unknownTitle: "Todavía no lo sé",
+      unknownDesc: "Quiero ayuda para elegir el formato ideal.",
     },
-    form: {
-      eyebrow: "Formulario rápido",
-      title: "Envía los detalles",
-      lead: "Completa los campos y el resumen de tu proyecto se enviará directamente a nuestro WhatsApp.",
+    profile: {
+      title: "¿Para quién es el proyecto?",
+      lead: "Esto nos ayuda a entender el tamaño y la forma del proyecto.",
+      options: [
+        {
+          id: "company",
+          title: "Para mi empresa",
+          desc: "Un negocio que necesita presencia profesional en internet.",
+        },
+        {
+          id: "freelancer",
+          title: "Profesional independiente / autónomo",
+          desc: "Trabajo por cuenta propia y quiero difundir mi servicio.",
+        },
+        {
+          id: "agency",
+          title: "Agencia o socio",
+          desc: "Quiero desarrollar para un cliente o en alianza.",
+        },
+        {
+          id: "other",
+          title: "Otro",
+          desc: "Ninguna de las opciones anteriores.",
+        },
+      ],
+    },
+    deadline: {
+      title: "¿Para cuándo lo necesitas?",
+      lead: "Sin compromiso: es solo para que podamos planificar.",
+      options: [
+        { id: "asap", title: "Lo antes posible", desc: "Quiero empezar ya." },
+        { id: "month", title: "Hasta 1 mes", desc: "Tengo un plazo corto en mente." },
+        {
+          id: "quarter",
+          title: "De 1 a 3 meses",
+          desc: "Me estoy organizando para empezar.",
+        },
+        {
+          id: "research",
+          title: "Solo estoy investigando",
+          desc: "Quiero entender precios y posibilidades.",
+        },
+      ],
+    },
+    about: {
+      title: "Cuéntanos sobre el proyecto",
+      lead: "¿Qué hace tu empresa y qué esperas del sitio? Cuanto más cuentes, mejor acertamos con la propuesta.",
+      label: "Sobre el proyecto *",
+      placeholder:
+        "Cuenta qué hace tu empresa y qué esperas del sitio...",
+      hint: "Escríbelo a tu manera, sin prisa. Con esto armamos la propuesta adecuada para ti.",
+      error: "Cuéntanos un poco más: qué hace tu empresa y qué esperas del sitio.",
+    },
+    details: {
+      title: "Ya casi: ¿cómo te llamamos?",
+      lead: "Completa todo para que ya sepamos quién eres cuando empiece la conversación. El resumen va directo a nuestro WhatsApp.",
       nameLabel: "Tu nombre *",
       namePlaceholder: "¿Cómo te llamamos?",
-      companyLabel: "Empresa",
+      companyLabel: "Empresa *",
       companyPlaceholder: "Nombre de tu negocio",
-      phoneLabel: "WhatsApp",
-      phonePlaceholder: "(00) 00000-0000",
-      typeLabel: "Tipo de proyecto",
-      typeUnknown: "Todavía no lo sé",
-      messageLabel: "Sobre el proyecto",
-      messagePlaceholder:
-        "Cuéntanos qué hace tu empresa y qué esperas del sitio web...",
-      submit: "Enviar por WhatsApp",
-      sent: "¡Conversación abierta en WhatsApp! Si no se abrió, haz clic en el botón verde en la esquina de la pantalla.",
-      privacy: "Al enviar, se abrirá una conversación de WhatsApp con el resumen completado. Este sitio no almacena ningún dato.",
+      emailLabel: "Correo de contacto *",
+      emailPlaceholder: "tu@tuempresa.com",
+      phoneLabel: "Celular / WhatsApp *",
+      countryCodeLabel: "Código de país",
+      phonePlaceholder: "(51) 99999-9999",
+      errors: {
+        name: "Cuéntanos tu nombre.",
+        company: "¿Cómo se llama tu empresa?",
+        emailRequired: "Necesitamos tu correo de contacto.",
+        emailInvalid: "Ese correo no parece válido. Revísalo e inténtalo de nuevo.",
+        phoneRequired: "Necesitamos tu celular de contacto.",
+        phoneInvalid:
+          "Ese número no parece válido. Revísalo e inténtalo de nuevo.",
+      },
+      privacyNote:
+        "Este sitio no almacena ningún dato. Al finalizar, el resumen de tus respuestas se prepara para que lo envíes por WhatsApp.",
+    },
+    nav: {
+      back: "Volver",
+      continue: "Continuar",
+      finish: "Finalizar solicitud",
+    },
+    done: {
+      title: "¡Solicitud hecha!",
+      subtitle:
+        "Revisa el resumen y toca el botón para enviárnoslo por WhatsApp. La conversación se abre con todo completado.",
+      summary: "Resumen de la solicitud",
+      labels: {
+        name: "Nombre",
+        company: "Empresa",
+        profile: "Perfil",
+        project: "Tipo de proyecto",
+        deadline: "Plazo",
+        email: "Correo",
+        phone: "Celular",
+        about: "Sobre el proyecto",
+      },
+      whatsapp: "Ir a WhatsApp",
+      redo: "Rehacer respuestas",
     },
     waMessage: {
       greeting: "¡Hola! Me llamo {{name}}.",
-      noName: "(sin nombre)",
+      intro: "Quiero solicitar un presupuesto desde el sitio de Vecttex.",
       company: "Empresa: {{company}}",
-      phone: "Contacto: {{phone}}",
-      type: "Tipo de proyecto: {{type}}",
-      fallback: "Me gustaría hablar sobre un proyecto.",
-    },
-    channel: {
-      eyebrow: "Canal principal",
-      title: "WhatsApp",
-      desc: "La forma más rápida de contactar con nuestro equipo. Respondemos preguntas, enviamos presupuestos y seguimos el proyecto por aquí.",
+      profile: "Perfil: {{profile}}",
+      project: "Tipo de proyecto: {{type}}",
+      deadline: "Plazo: {{deadline}}",
+      email: "Correo: {{email}}",
+      phone: "Celular: {{phone}}",
+      about: "Sobre el proyecto:",
     },
   },
+
   notFound: {
     code: "Error 404",
     title: "Página no <accent>encontrada</accent>",
     lead: "La dirección que intentaste abrir no existe. Vuelve al inicio o habla con nuestro equipo usando el botón de WhatsApp en la esquina de la pantalla.",
     home: "Volver al inicio",
-    contact: "Ir al contacto",
+    quote: "Solicitar presupuesto",
   },
   /* ------------------------------------------------------------------ */
   /*  Shared blocks                                                     */

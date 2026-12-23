@@ -2,9 +2,11 @@ import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button, GlowOrb } from "../components/ui";
 import { RichText } from "../components/RichText";
+import { useQuote } from "../components/quote-context";
 
 export default function NotFound() {
   const { t } = useTranslation();
+  const { openQuote } = useQuote();
 
   return (
     <section className="relative flex min-h-[80vh] items-center overflow-hidden px-5 pt-[120px] sm:px-8">
@@ -25,8 +27,8 @@ export default function NotFound() {
             <ArrowLeft className="h-4 w-4" />
             {t("notFound.home")}
           </Button>
-          <Button to="/contato" variant="ghost">
-            {t("notFound.contact")}
+          <Button onClick={openQuote} variant="ghost">
+            {t("notFound.quote")}
           </Button>
         </div>
       </div>

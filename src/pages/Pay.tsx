@@ -201,7 +201,6 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
             {passo === 3 &&
               (aprovado ? (
                 <div className="fixed inset-0 z-[80] flex flex-col items-center justify-center px-6 text-center">
-                  <style>{`@keyframes vt-pop{0%{transform:scale(0) rotate(-14deg);opacity:0}55%{transform:scale(1.18) rotate(3deg);opacity:1}75%{transform:scale(.94)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes vt-draw{to{stroke-dashoffset:0}}@keyframes vt-ring{0%{transform:scale(.65);opacity:.55}100%{transform:scale(1.9);opacity:0}}@keyframes vt-up{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}`}</style>
                   <div className="relative flex items-center justify-center">
                     <span className="absolute h-32 w-32 rounded-full border-4 border-green-400" style={{ animation: "vt-ring 1.1s .15s ease-out both" }} />
                     <span className="absolute h-32 w-32 rounded-full border-4 border-green-400" style={{ animation: "vt-ring 1.1s .45s ease-out both" }} />
@@ -296,7 +295,7 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
   );
 }
 
-function CardPlano({ plano, delay }: { plano: Plano; delay: number }) {
+function CardPlano({ plano }: { plano: Plano }) {
   return (
     <div className="h-full">
       <article
@@ -418,8 +417,8 @@ export default function Pay() {
         </div>
 
           <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
-            {PLANOS.map((plano, i) => (
-              <CardPlano key={plano.id} plano={plano} delay={0.08 + i * 0.08} />
+            {PLANOS.map((plano) => (
+              <CardPlano key={plano.id} plano={plano} />
             ))}
           </div>
         </div>
