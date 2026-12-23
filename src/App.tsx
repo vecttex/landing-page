@@ -3,7 +3,6 @@ import { Layout } from "./components/Layout";
 import Home from "./pages/Home";
 import Sobre from "./pages/Sobre";
 import Servicos from "./pages/Servicos";
-import Contato from "./pages/Contato";
 import Pay from "./pages/Pay";
 import NotFound from "./pages/NotFound";
 
@@ -14,7 +13,12 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/sobre" element={<Sobre />} />
         <Route path="/servicos" element={<Servicos />} />
-        <Route path="/contato" element={<Contato />} />
+        {/* A página de contato virou a janelinha de orçamento — links
+            antigos caem na home com a janelinha aberta. */}
+        <Route
+          path="/contato"
+          element={<Navigate to="/?orcamento=1" replace />}
+        />
         {/* O processo passou a ser uma seção de Serviços — links antigos seguem válidos */}
         <Route
           path="/processo"

@@ -5,6 +5,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { WhatsAppFab } from "./WhatsAppFab";
 import { DocumentMeta } from "./DocumentMeta";
+import { QuoteProvider } from "./QuoteModal";
 
 export function Layout() {
   const { pathname, hash } = useLocation();
@@ -21,19 +22,21 @@ export function Layout() {
   }, [pathname, hash]);
 
   return (
-    <div className="relative min-h-screen bg-ink">
-      <DocumentMeta />
-      <Header />
-      <motion.main
-        key={pathname}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
-      >
-        <Outlet />
-      </motion.main>
-      <Footer />
-      <WhatsAppFab />
-    </div>
+    <QuoteProvider>
+      <div className="relative min-h-screen bg-ink">
+        <DocumentMeta />
+        <Header />
+        <motion.main
+          key={pathname}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+        >
+          <Outlet />
+        </motion.main>
+        <Footer />
+        <WhatsAppFab />
+      </div>
+    </QuoteProvider>
   );
 }

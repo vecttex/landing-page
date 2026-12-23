@@ -14,9 +14,11 @@ import { PhoneSiteMockup, BrowserMockup } from "../components/Mockups";
 import { RichText } from "../components/RichText";
 import { Icon } from "../components/Icon";
 import { PREPARE_ICON } from "../config/site";
+import { useQuote } from "../components/quote-context";
 
 export default function Servicos() {
   const { t } = useTranslation();
+  const { openQuote } = useQuote();
   const prepare = t("services.prepare.items", { returnObjects: true });
 
   return (
@@ -60,7 +62,7 @@ export default function Servicos() {
                 {t("services.types.custom.desc")}
               </p>
             </div>
-            <Button to="/contato" className="shrink-0">
+            <Button onClick={openQuote} className="shrink-0">
               {t("services.types.custom.cta")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
@@ -103,7 +105,7 @@ export default function Servicos() {
               title={<RichText k="services.prepare.title" />}
               lead={t("services.prepare.lead")}
             />
-            <Button to="/contato" className="mt-8">
+            <Button onClick={openQuote} className="mt-8">
               {t("services.prepare.cta")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>

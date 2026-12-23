@@ -194,6 +194,27 @@
   100% { background-position: 200% 0; }
 }
 
+/* Verificado verde animado — compartilhado entre o "Pagamento aprovado!"
+   do /pay e o "Pedido feito!" da janelinha de orçamento. Os tempos e
+   atrasos ficam inline em cada uso; aqui moram só os desenhos. */
+@keyframes vt-pop {
+  0% { transform: scale(0) rotate(-14deg); opacity: 0; }
+  55% { transform: scale(1.18) rotate(3deg); opacity: 1; }
+  75% { transform: scale(0.94); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes vt-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes vt-ring {
+  0% { transform: scale(0.65); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes vt-up {
+  from { transform: translateY(18px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 html {
   scroll-behavior: smooth;
 }

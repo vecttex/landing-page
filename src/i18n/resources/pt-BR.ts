@@ -38,7 +38,6 @@ export const ptBR = {
     home: "Início",
     about: "Sobre",
     services: "Serviços",
-    contact: "Contato",
   },
 
   common: {
@@ -217,9 +216,9 @@ export const ptBR = {
       },
       {
         id: "contact",
-        label: "Contato",
-        title: "Fale com a gente",
-        desc: "Conte o que você precisa e receba um retorno da nossa equipe pelo WhatsApp.",
+        label: "Orçamento",
+        title: "Peça um orçamento",
+        desc: "Responda quatro perguntas rápidas e receba um retorno da nossa equipe pelo WhatsApp.",
       },
     ],
   },
@@ -504,57 +503,159 @@ export const ptBR = {
         {
           id: "quote",
           q: "Como faço para pedir um orçamento?",
-          a: "É só chamar no WhatsApp ou preencher o formulário da página de contato. Depois de entender o escopo do seu projeto, passamos todas as condições diretamente para você.",
+          a: "É só chamar no WhatsApp ou tocar em Pedir orçamento e responder quatro perguntas rápidas. Depois de entender o escopo do seu projeto, passamos todas as condições diretamente para você.",
         },
       ],
     },
   },
 
   /* ------------------------------------------------------------------ */
-  /*  CONTATO                                                           */
+  /*  ORÇAMENTO — janelinha em etapas (components/QuoteModal.tsx).      */
+  /*  Substitui a antiga página de contato: contato, perfil, empresa, */
+  /*  projeto e prazo, com resumo e envio pelo WhatsApp no fim.       */
   /* ------------------------------------------------------------------ */
-  contactPage: {
-    hero: {
-      eyebrow: "Contato",
-      title: "Vamos conversar sobre o <accent>seu projeto.</accent>",
-      lead: "Conte um pouco sobre o seu negócio e o que você precisa. Nossa equipe responde pelo WhatsApp com um atendimento próximo e direto.",
+  quote: {
+    ariaLabel: "Pedir orçamento",
+    steps: [
+      { id: "contact", label: "Contato" },
+      { id: "profile", label: "Perfil" },
+      { id: "company", label: "Empresa" },
+      { id: "project", label: "Projeto" },
+      { id: "deadline", label: "Prazo" },
+    ],
+    contact: {
+      title: "Como a gente te chama?",
+      lead: "Começa pelo básico: quem você é e como a gente fala com você.",
+      nameLabel: "Nome completo *",
+      namePlaceholder: "Seu nome completo",
+      phoneLabel: "Telefone / WhatsApp *",
+      countryCodeLabel: "Código do país",
+      phonePlaceholder: "(51) 99999-9999",
+      emailLabel: "E-mail para contato *",
+      emailPlaceholder: "voce@suaempresa.com.br",
+      errors: {
+        name: "Conta pra gente o seu nome completo.",
+        phoneRequired: "Precisamos do seu telefone para contato.",
+        phoneInvalid:
+          "Esse número não parece válido. Confere e tenta de novo.",
+        emailRequired: "Precisamos do seu e-mail para contato.",
+        emailInvalid: "Esse e-mail não parece válido. Confere e tenta de novo.",
+      },
+      privacyNote:
+        "Nenhum dado fica armazenado neste site. Ao concluir, o resumo das suas respostas é montado para você enviar pelo WhatsApp.",
     },
-
-    form: {
-      eyebrow: "Formulário rápido",
-      title: "Envie os detalhes",
-      lead: "Preencha os campos e o resumo do seu projeto será enviado diretamente para o nosso WhatsApp.",
-      nameLabel: "Seu nome *",
-      namePlaceholder: "Como podemos te chamar",
-      companyLabel: "Empresa",
+    profile: {
+      title: "Para quem é o projeto?",
+      lead: "Isso ajuda a gente a entender o tamanho e o jeito do projeto.",
+      options: [
+        {
+          id: "company",
+          title: "Para a minha empresa",
+          desc: "Negócio que precisa de presença profissional na internet.",
+        },
+        {
+          id: "agency",
+          title: "Agência ou parceiro",
+          desc: "Quero desenvolver para um cliente ou em parceria.",
+        },
+        {
+          id: "freelancer",
+          title: "Profissional liberal / autônomo",
+          desc: "Trabalho por conta própria e quero divulgar meu serviço.",
+        },
+        {
+          id: "other",
+          title: "Outro",
+          desc: "Nenhuma das opções acima.",
+        },
+      ],
+    },
+    company: {
+      title: "E a sua empresa?",
+      lead: "Conta o nome da empresa e um pouco sobre o projeto.",
+      companyLabel: "Nome da empresa *",
       companyPlaceholder: "Nome do seu negócio",
-      phoneLabel: "WhatsApp",
-      phonePlaceholder: "(00) 00000-0000",
-      typeLabel: "Tipo de projeto",
-      typeUnknown: "Ainda não sei",
-      messageLabel: "Sobre o projeto",
-      messagePlaceholder:
+      aboutLabel: "Sobre o projeto *",
+      aboutPlaceholder:
         "Conte o que a sua empresa faz e o que você espera do site...",
-      submit: "Enviar pelo WhatsApp",
-      sent: "Conversa aberta no WhatsApp! Se não abriu, clique no botão verde no canto da tela.",
-      privacy:
-        "Ao enviar, uma conversa será aberta no WhatsApp com o resumo preenchido. Nenhum dado é armazenado neste site.",
+      aboutHint:
+        "Escreve do seu jeito, sem pressa. É com isso que a gente monta a proposta certa pra ti.",
+      errors: {
+        company: "Qual é o nome da sua empresa?",
+        about:
+          "Conta um pouquinho mais: o que a empresa faz e o que você espera do site.",
+      },
     },
-
-    /* Mensagem montada e aberta no WhatsApp ao enviar o formulário. */
+    project: {
+      title: "Que tipo de projeto você precisa?",
+      lead: "Escolha o formato mais próximo do que você imagina. Se não souber, a gente descobre junto.",
+      unknownTitle: "Ainda não sei",
+      unknownDesc: "Quero ajuda para escolher o formato ideal.",
+    },
+    deadline: {
+      title: "Para quando você precisa?",
+      lead: "Sem compromisso: é só para a gente se planejar.",
+      options: [
+        {
+          id: "weeks-1-2",
+          title: "1 a 2 semanas",
+          desc: "Quero o site no ar bem rápido.",
+        },
+        {
+          id: "days-30-45",
+          title: "30 a 45 dias",
+          desc: "Tenho um prazo curto em mente.",
+        },
+        {
+          id: "months-2-3",
+          title: "2 a 3 meses",
+          desc: "Estou me organizando para começar.",
+        },
+        {
+          id: "asap",
+          title: "Preciso quanto antes",
+          desc: "É urgente, quero começar já.",
+        },
+        {
+          id: "flexible",
+          title: "O prazo não é um problema",
+          desc: "Sem pressa, o importante é ficar bem feito.",
+        },
+      ],
+    },
+    nav: {
+      back: "Voltar",
+      continue: "Continuar",
+      finish: "Enviar pedido",
+    },
+    done: {
+      title: "Pedido feito!",
+      subtitle:
+        "Confira o resumo e toque no botão para enviar para a gente no WhatsApp. A conversa já abre com tudo preenchido.",
+      summary: "Resumo do pedido",
+      labels: {
+        name: "Nome",
+        phone: "Telefone / WhatsApp",
+        email: "E-mail",
+        company: "Empresa",
+        profile: "Perfil",
+        project: "Tipo de projeto",
+        deadline: "Prazo",
+        about: "Sobre o projeto",
+      },
+      whatsapp: "Ir para o WhatsApp",
+      redo: "Refazer respostas",
+    },
+    /* Mensagem montada e aberta no WhatsApp ao concluir o pedido. */
     waMessage: {
-      greeting: "Olá! Meu nome é {{name}}.",
-      noName: "(sem nome)",
-      company: "Empresa: {{company}}",
-      phone: "Contato: {{phone}}",
-      type: "Tipo de projeto: {{type}}",
-      fallback: "Gostaria de conversar sobre um projeto.",
-    },
-
-    channel: {
-      eyebrow: "Canal principal",
-      title: "WhatsApp",
-      desc: "A forma mais rápida de falar com a nossa equipe. Respondemos dúvidas, enviamos orçamentos e acompanhamos o projeto por aqui.",
+      greeting: "Olá, meu nome é {{name}}, da empresa {{company}}.",
+      intro: "Quero pedir um orçamento pelo site da Vecttex.",
+      project: "Tipo de projeto: {{type}}",
+      profile: "Perfil: {{profile}}",
+      phone: "Telefone / WhatsApp: {{phone}}",
+      email: "E-mail: {{email}}",
+      deadline: "Prazo: {{deadline}}",
+      about: "Sobre o projeto:",
     },
   },
 
@@ -563,7 +664,7 @@ export const ptBR = {
     title: "Página não <accent>encontrada</accent>",
     lead: "O endereço que você tentou acessar não existe. Volte para o início ou fale com a nossa equipe pelo botão do WhatsApp no canto da tela.",
     home: "Voltar ao início",
-    contact: "Ir para o contato",
+    quote: "Pedir orçamento",
   },
 
   /* ------------------------------------------------------------------ */
