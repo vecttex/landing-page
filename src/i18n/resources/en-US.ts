@@ -484,17 +484,32 @@ export const enUS: Resources = {
   quote: {
     ariaLabel: "Request a quote",
     steps: [
-      { id: "project", label: "Project" },
+      { id: "contact", label: "Contact" },
       { id: "profile", label: "Profile" },
+      { id: "company", label: "Company" },
+      { id: "project", label: "Project" },
       { id: "deadline", label: "Timeline" },
-      { id: "about", label: "About" },
-      { id: "details", label: "Details" },
     ],
-    project: {
-      title: "What kind of project do you need?",
-      lead: "Pick the format closest to what you have in mind. If you are not sure, we will figure it out together.",
-      unknownTitle: "I'm not sure yet",
-      unknownDesc: "I want help choosing the right format.",
+    contact: {
+      title: "What should we call you?",
+      lead: "Start with the basics: who you are and how we can reach you.",
+      nameLabel: "Full name *",
+      namePlaceholder: "Your full name",
+      phoneLabel: "Phone / WhatsApp *",
+      countryCodeLabel: "Country code",
+      phonePlaceholder: "(51) 99999-9999",
+      emailLabel: "Contact email *",
+      emailPlaceholder: "you@yourcompany.com",
+      errors: {
+        name: "Please tell us your full name.",
+        phoneRequired: "We need your phone number for contact.",
+        phoneInvalid:
+          "That number does not look valid. Please check and try again.",
+        emailRequired: "We need your contact email.",
+        emailInvalid: "That email does not look valid. Please check and try again.",
+      },
+      privacyNote:
+        "No data is stored on this website. When you finish, the summary of your answers is prepared for you to send through WhatsApp.",
     },
     profile: {
       title: "Who is the project for?",
@@ -506,14 +521,14 @@ export const enUS: Resources = {
           desc: "A business that needs a professional presence online.",
         },
         {
-          id: "freelancer",
-          title: "Freelancer / self-employed",
-          desc: "I work for myself and want to promote my service.",
-        },
-        {
           id: "agency",
           title: "Agency or partner",
           desc: "I want to build for a client or as a partnership.",
+        },
+        {
+          id: "freelancer",
+          title: "Freelancer / self-employed",
+          desc: "I work for myself and want to promote my service.",
         },
         {
           id: "other",
@@ -522,61 +537,63 @@ export const enUS: Resources = {
         },
       ],
     },
+    company: {
+      title: "And your company?",
+      lead: "Tell us the company name and a bit about the project.",
+      companyLabel: "Company name *",
+      companyPlaceholder: "Your business name",
+      aboutLabel: "About the project *",
+      aboutPlaceholder:
+        "Tell us what your company does and what you expect from the website...",
+      aboutHint:
+        "Write it your way, no rush. This is what we use to build the right proposal for you.",
+      errors: {
+        company: "What is your company called?",
+        about:
+          "Tell us a bit more: what your company does and what you expect from the website.",
+      },
+    },
+    project: {
+      title: "What kind of project do you need?",
+      lead: "Pick the format closest to what you have in mind. If you are not sure, we will figure it out together.",
+      unknownTitle: "I'm not sure yet",
+      unknownDesc: "I want help choosing the right format.",
+    },
     deadline: {
       title: "When do you need it?",
       lead: "No commitment: it just helps us plan.",
       options: [
-        { id: "asap", title: "As soon as possible", desc: "I want to start right away." },
-        { id: "month", title: "Within 1 month", desc: "I have a short timeline in mind." },
         {
-          id: "quarter",
-          title: "1 to 3 months",
+          id: "weeks-1-2",
+          title: "1 to 2 weeks",
+          desc: "I want the website live very soon.",
+        },
+        {
+          id: "days-30-45",
+          title: "30 to 45 days",
+          desc: "I have a short timeline in mind.",
+        },
+        {
+          id: "months-2-3",
+          title: "2 to 3 months",
           desc: "I am getting organized to start.",
         },
         {
-          id: "research",
-          title: "Just researching",
-          desc: "I want to understand prices and possibilities.",
+          id: "asap",
+          title: "I need it as soon as possible",
+          desc: "It is urgent, I want to start right away.",
+        },
+        {
+          id: "flexible",
+          title: "The timeline is not a problem",
+          desc: "No rush, what matters is doing it well.",
         },
       ],
-    },
-    about: {
-      title: "Tell us about the project",
-      lead: "What does your company do and what do you expect from the website? The more you share, the better our proposal fits.",
-      label: "About the project *",
-      placeholder:
-        "Tell us what your company does and what you expect from the website...",
-      hint: "Write it your way, no rush. This is what we use to build the right proposal for you.",
-      error: "Tell us a bit more: what your company does and what you expect from the website.",
-    },
-    details: {
-      title: "Almost there: what should we call you?",
-      lead: "Fill in everything so we already know who you are when the conversation starts. The summary goes straight to our WhatsApp.",
-      nameLabel: "Your name *",
-      namePlaceholder: "What should we call you",
-      companyLabel: "Company *",
-      companyPlaceholder: "Your business name",
-      emailLabel: "Contact email *",
-      emailPlaceholder: "you@yourcompany.com",
-      phoneLabel: "Mobile / WhatsApp *",
-      countryCodeLabel: "Country code",
-      phonePlaceholder: "(51) 99999-9999",
-      errors: {
-        name: "Please tell us your name.",
-        company: "What is your company called?",
-        emailRequired: "We need your contact email.",
-        emailInvalid: "That email does not look valid. Please check and try again.",
-        phoneRequired: "We need your mobile number for contact.",
-        phoneInvalid:
-          "That number does not look valid. Please check and try again.",
-      },
-      privacyNote:
-        "No data is stored on this website. When you finish, the summary of your answers is prepared for you to send through WhatsApp.",
     },
     nav: {
       back: "Back",
       continue: "Continue",
-      finish: "Finish request",
+      finish: "Send request",
     },
     done: {
       title: "Request done!",
@@ -585,26 +602,25 @@ export const enUS: Resources = {
       summary: "Request summary",
       labels: {
         name: "Name",
+        phone: "Phone / WhatsApp",
+        email: "Email",
         company: "Company",
         profile: "Profile",
         project: "Project type",
         deadline: "Timeline",
-        email: "Email",
-        phone: "Mobile",
         about: "About the project",
       },
       whatsapp: "Go to WhatsApp",
       redo: "Redo answers",
     },
     waMessage: {
-      greeting: "Hi! My name is {{name}}.",
+      greeting: "Hi, my name is {{name}}, from {{company}}.",
       intro: "I would like to request a quote through the Vecttex website.",
-      company: "Company: {{company}}",
-      profile: "Profile: {{profile}}",
       project: "Project type: {{type}}",
-      deadline: "Timeline: {{deadline}}",
+      profile: "Profile: {{profile}}",
+      phone: "Phone / WhatsApp: {{phone}}",
       email: "Email: {{email}}",
-      phone: "Mobile: {{phone}}",
+      deadline: "Timeline: {{deadline}}",
       about: "About the project:",
     },
   },

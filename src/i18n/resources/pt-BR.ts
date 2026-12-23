@@ -511,23 +511,38 @@ export const ptBR = {
 
   /* ------------------------------------------------------------------ */
   /*  ORÇAMENTO — janelinha em etapas (components/QuoteModal.tsx).      */
-  /*  Substitui a antiga página de contato: perguntas fáceis primeiro,  */
-  /*  dados pessoais por último, resumo e envio pelo WhatsApp.          */
+  /*  Substitui a antiga página de contato: contato, perfil, empresa, */
+  /*  projeto e prazo, com resumo e envio pelo WhatsApp no fim.       */
   /* ------------------------------------------------------------------ */
   quote: {
     ariaLabel: "Pedir orçamento",
     steps: [
-      { id: "project", label: "Projeto" },
+      { id: "contact", label: "Contato" },
       { id: "profile", label: "Perfil" },
+      { id: "company", label: "Empresa" },
+      { id: "project", label: "Projeto" },
       { id: "deadline", label: "Prazo" },
-      { id: "about", label: "Sobre" },
-      { id: "details", label: "Dados" },
     ],
-    project: {
-      title: "Que tipo de projeto você precisa?",
-      lead: "Escolha o formato mais próximo do que você imagina. Se não souber, a gente descobre junto.",
-      unknownTitle: "Ainda não sei",
-      unknownDesc: "Quero ajuda para escolher o formato ideal.",
+    contact: {
+      title: "Como a gente te chama?",
+      lead: "Começa pelo básico: quem você é e como a gente fala com você.",
+      nameLabel: "Nome completo *",
+      namePlaceholder: "Seu nome completo",
+      phoneLabel: "Telefone / WhatsApp *",
+      countryCodeLabel: "Código do país",
+      phonePlaceholder: "(51) 99999-9999",
+      emailLabel: "E-mail para contato *",
+      emailPlaceholder: "voce@suaempresa.com.br",
+      errors: {
+        name: "Conta pra gente o seu nome completo.",
+        phoneRequired: "Precisamos do seu telefone para contato.",
+        phoneInvalid:
+          "Esse número não parece válido. Confere e tenta de novo.",
+        emailRequired: "Precisamos do seu e-mail para contato.",
+        emailInvalid: "Esse e-mail não parece válido. Confere e tenta de novo.",
+      },
+      privacyNote:
+        "Nenhum dado fica armazenado neste site. Ao concluir, o resumo das suas respostas é montado para você enviar pelo WhatsApp.",
     },
     profile: {
       title: "Para quem é o projeto?",
@@ -539,14 +554,14 @@ export const ptBR = {
           desc: "Negócio que precisa de presença profissional na internet.",
         },
         {
-          id: "freelancer",
-          title: "Profissional liberal / autônomo",
-          desc: "Trabalho por conta própria e quero divulgar meu serviço.",
-        },
-        {
           id: "agency",
           title: "Agência ou parceiro",
           desc: "Quero desenvolver para um cliente ou em parceria.",
+        },
+        {
+          id: "freelancer",
+          title: "Profissional liberal / autônomo",
+          desc: "Trabalho por conta própria e quero divulgar meu serviço.",
         },
         {
           id: "other",
@@ -555,61 +570,63 @@ export const ptBR = {
         },
       ],
     },
+    company: {
+      title: "E a sua empresa?",
+      lead: "Conta o nome da empresa e um pouco sobre o projeto.",
+      companyLabel: "Nome da empresa *",
+      companyPlaceholder: "Nome do seu negócio",
+      aboutLabel: "Sobre o projeto *",
+      aboutPlaceholder:
+        "Conte o que a sua empresa faz e o que você espera do site...",
+      aboutHint:
+        "Escreve do seu jeito, sem pressa. É com isso que a gente monta a proposta certa pra ti.",
+      errors: {
+        company: "Qual é o nome da sua empresa?",
+        about:
+          "Conta um pouquinho mais: o que a empresa faz e o que você espera do site.",
+      },
+    },
+    project: {
+      title: "Que tipo de projeto você precisa?",
+      lead: "Escolha o formato mais próximo do que você imagina. Se não souber, a gente descobre junto.",
+      unknownTitle: "Ainda não sei",
+      unknownDesc: "Quero ajuda para escolher o formato ideal.",
+    },
     deadline: {
       title: "Para quando você precisa?",
       lead: "Sem compromisso: é só para a gente se planejar.",
       options: [
-        { id: "asap", title: "O quanto antes", desc: "Quero começar já." },
-        { id: "month", title: "Até 1 mês", desc: "Tenho um prazo curto em mente." },
         {
-          id: "quarter",
-          title: "De 1 a 3 meses",
+          id: "weeks-1-2",
+          title: "1 a 2 semanas",
+          desc: "Quero o site no ar bem rápido.",
+        },
+        {
+          id: "days-30-45",
+          title: "30 a 45 dias",
+          desc: "Tenho um prazo curto em mente.",
+        },
+        {
+          id: "months-2-3",
+          title: "2 a 3 meses",
           desc: "Estou me organizando para começar.",
         },
         {
-          id: "research",
-          title: "Só estou pesquisando",
-          desc: "Quero entender valores e possibilidades.",
+          id: "asap",
+          title: "Preciso quanto antes",
+          desc: "É urgente, quero começar já.",
+        },
+        {
+          id: "flexible",
+          title: "O prazo não é um problema",
+          desc: "Sem pressa, o importante é ficar bem feito.",
         },
       ],
-    },
-    about: {
-      title: "Conta pra gente sobre o projeto",
-      lead: "O que a sua empresa faz e o que você espera do site? Quanto mais você contar, melhor a gente acerta na proposta.",
-      label: "Sobre o projeto *",
-      placeholder:
-        "Conte o que a sua empresa faz e o que você espera do site...",
-      hint: "Escreve do seu jeito, sem pressa. É com isso que a gente monta a proposta certa pra ti.",
-      error: "Conta um pouquinho mais: o que a empresa faz e o que você espera do site.",
-    },
-    details: {
-      title: "Quase lá: como te chamamos?",
-      lead: "Preenche tudo pra gente já chegar na conversa sabendo quem você é. O resumo vai direto para o nosso WhatsApp.",
-      nameLabel: "Seu nome *",
-      namePlaceholder: "Como podemos te chamar",
-      companyLabel: "Empresa *",
-      companyPlaceholder: "Nome do seu negócio",
-      emailLabel: "E-mail para contato *",
-      emailPlaceholder: "voce@suaempresa.com.br",
-      phoneLabel: "Celular / WhatsApp *",
-      countryCodeLabel: "Código do país",
-      phonePlaceholder: "(51) 99999-9999",
-      errors: {
-        name: "Conta pra gente o seu nome.",
-        company: "Qual é o nome da sua empresa?",
-        emailRequired: "Precisamos do seu e-mail para contato.",
-        emailInvalid: "Esse e-mail não parece válido. Confere e tenta de novo.",
-        phoneRequired: "Precisamos do seu celular para contato.",
-        phoneInvalid:
-          "Esse número não parece válido. Confere e tenta de novo.",
-      },
-      privacyNote:
-        "Nenhum dado fica armazenado neste site. Ao concluir, o resumo das suas respostas é montado para você enviar pelo WhatsApp.",
     },
     nav: {
       back: "Voltar",
       continue: "Continuar",
-      finish: "Concluir pedido",
+      finish: "Enviar pedido",
     },
     done: {
       title: "Pedido feito!",
@@ -618,12 +635,12 @@ export const ptBR = {
       summary: "Resumo do pedido",
       labels: {
         name: "Nome",
+        phone: "Telefone / WhatsApp",
+        email: "E-mail",
         company: "Empresa",
         profile: "Perfil",
         project: "Tipo de projeto",
         deadline: "Prazo",
-        email: "E-mail",
-        phone: "Celular",
         about: "Sobre o projeto",
       },
       whatsapp: "Ir para o WhatsApp",
@@ -631,14 +648,13 @@ export const ptBR = {
     },
     /* Mensagem montada e aberta no WhatsApp ao concluir o pedido. */
     waMessage: {
-      greeting: "Olá! Meu nome é {{name}}.",
+      greeting: "Olá, meu nome é {{name}}, da empresa {{company}}.",
       intro: "Quero pedir um orçamento pelo site da Vecttex.",
-      company: "Empresa: {{company}}",
-      profile: "Perfil: {{profile}}",
       project: "Tipo de projeto: {{type}}",
-      deadline: "Prazo: {{deadline}}",
+      profile: "Perfil: {{profile}}",
+      phone: "Telefone / WhatsApp: {{phone}}",
       email: "E-mail: {{email}}",
-      phone: "Celular: {{phone}}",
+      deadline: "Prazo: {{deadline}}",
       about: "Sobre o projeto:",
     },
   },

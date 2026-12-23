@@ -25,8 +25,9 @@ import { WhatsAppGlyph } from "./WhatsAppFab";
 /* -------------------------------------------------------------------------
  * Janelinha de pedido de orçamento — substitui a antiga página Contato.
  *
- * Cinco etapas, um tema por tela, perguntas fáceis primeiro e dados
- * pessoais por último: Projeto → Perfil → Prazo → Sobre → Dados. No fim, a tela
+ * Cinco etapas, um tema por tela:
+ * Contato → Perfil → Empresa → Projeto → Prazo.
+ * No fim, a tela
  * "Pedido feito!" (mesmo verificado verde animado do /pay) mostra o resumo
  * e o botão que abre o WhatsApp já com a mensagem preenchida. Nada é
  * armazenado no site: o resumo só existe na conversa que o próprio
@@ -40,8 +41,8 @@ import { WhatsAppGlyph } from "./WhatsAppFab";
 const UNKNOWN_TYPE = "unknown";
 const DONE_STEP = 5;
 
-/* Tudo é obrigatório (decisão do Renato): nome, empresa, e-mail e
-   celular validados na etapa Dados, e texto de verdade na etapa Sobre. */
+/* Tudo é obrigatório (decisão do Renato): contato validado na etapa 1,
+   empresa e texto de verdade sobre o projeto na etapa 3. */
 const EMAIL_REQUIRED = true;
 const PHONE_REQUIRED = true;
 const ABOUT_MIN_LENGTH = 10;
@@ -259,11 +260,11 @@ function QuoteDialog({
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<Answers>(EMPTY_ANSWERS);
-  /* Erros da etapa Dados só aparecem depois de sair do campo ou de
-     tentar concluir — nada de gritar com a pessoa enquanto ela digita. */
+  /* Erros só aparecem depois de sair do campo ou de tentar avançar —
+     nada de gritar com a pessoa enquanto ela digita. */
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [attempted, setAttempted] = useState(false);
-  const [aboutAttempted, setAboutAttempted] = useState(false);
+  const [contactAttempted, setContactAttempted] = useState(false);
+  const [companyAttempted, setCompanyAttempted] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
@@ -283,8 +284,8 @@ function QuoteDialog({
   const reset = useCallback(() => {
     setAnswers(EMPTY_ANSWERS);
     setTouched({});
-    setAttempted(false);
-    setAboutAttempted(false);
+    setContactAttempted(false);
+    setCompanyAttempted(false);
     setDirection(1);
     setStep(0);
   }, []);
@@ -353,63 +354,66 @@ function QuoteDialog({
   }, [open, step]);
 
   const nameError =
-    answers.name.trim() === "" ? t("quote.details.errors.name") : undefined;
-  const emailError =
-    answers.email.trim() === ""
-      ? EMAIL_REQUIRED
-        ? t("quote.details.errors.emailRequired")
-        : undefined
-      : isValidEmail(answers.email)
-        ? undefined
-        : t("quote.details.errors.emailInvalid");
+    answers.name.trim() === "" ? t("quote.contact.errors.name") : undefined;
   const phoneError =
     answers.phone.trim() === ""
       ? PHONE_REQUIRED
-        ? t("quote.details.errors.phoneRequired")
+        ? t("quote.contact.errors.phoneRequired")
         : undefined
       : isValidPhone(answers.countryCode, answers.phone)
         ? undefined
-        : t("quote.details.errors.phoneInvalid");
+        : t("quote.contact.errors.phoneInvalid");
+  const emailError =
+    answers.email.trim() === ""
+      ? EMAIL_REQUIRED
+        ? t("quote.contact.errors.emailRequired")
+        : undefined
+      : isValidEmail(answers.email)
+        ? undefined
+        : t("quote.contact.errors.emailInvalid");
   const companyError =
     answers.company.trim() === ""
-      ? t("quote.details.errors.company")
+      ? t("quote.company.errors.company")
       : undefined;
   const aboutError =
     answers.about.trim().length < ABOUT_MIN_LENGTH
-      ? t("quote.about.error")
+      ? t("quote.company.errors.about")
       : undefined;
-  const detailsValid = !nameError && !companyError && !emailError && !phoneError;
-  const showError = (field: string, error?: string) =>
+  const contactValid = !nameError && !phoneError && !emailError;
+  const companyValid = !companyError && !aboutError;
+  const showError = (field: string, error: string | undefined, attempted: boolean) =>
     attempted || touched[field] ? error : undefined;
 
+  /* Nas etapas de formulário o botão fica ativo para a validação
+     mostrar o que falta; nos cards, só avança com uma escolha. */
   const canContinue =
-    step === 0
-      ? answers.project !== ""
-      : step === 1
-        ? answers.profile !== ""
-        : step === 2
+    step === 1
+      ? answers.profile !== ""
+      : step === 3
+        ? answers.project !== ""
+        : step === 4
           ? answers.deadline !== ""
           : true;
 
   const goNext = () => {
     if (step >= DONE_STEP) return;
-    if (step === 3) {
-      if (aboutError) {
-        setAboutAttempted(true);
-        document.getElementById("quote-about")?.focus();
-        return;
-      }
-    } else if (step === 4) {
-      if (!detailsValid) {
-        setAttempted(true);
+    if (step === 0) {
+      if (!contactValid) {
+        setContactAttempted(true);
         const firstInvalid = nameError
           ? "quote-name"
-          : companyError
-            ? "quote-company"
-            : emailError
-              ? "quote-email"
-              : "quote-phone";
+          : phoneError
+            ? "quote-phone"
+            : "quote-email";
         document.getElementById(firstInvalid)?.focus();
+        return;
+      }
+    } else if (step === 2) {
+      if (!companyValid) {
+        setCompanyAttempted(true);
+        document
+          .getElementById(companyError ? "quote-company" : "quote-about")
+          ?.focus();
         return;
       }
     } else if (!canContinue) {
@@ -436,12 +440,12 @@ function QuoteDialog({
 
   const summaryRows: { label: string; value: string; multiline?: boolean }[] = [
     { label: t("quote.done.labels.name"), value: answers.name.trim() },
+    { label: t("quote.done.labels.phone"), value: fullPhone },
+    { label: t("quote.done.labels.email"), value: answers.email.trim() },
     { label: t("quote.done.labels.company"), value: answers.company.trim() },
     { label: t("quote.done.labels.profile"), value: profileLabel },
     { label: t("quote.done.labels.project"), value: projectLabel },
     { label: t("quote.done.labels.deadline"), value: deadlineLabel },
-    { label: t("quote.done.labels.email"), value: answers.email.trim() },
-    { label: t("quote.done.labels.phone"), value: fullPhone },
     {
       label: t("quote.done.labels.about"),
       value: answers.about.trim(),
@@ -451,15 +455,17 @@ function QuoteDialog({
 
   const whatsappHref = (() => {
     const lines = [
-      t("quote.waMessage.greeting", { name: answers.name.trim() }),
+      t("quote.waMessage.greeting", {
+        name: answers.name.trim(),
+        company: answers.company.trim(),
+      }),
       t("quote.waMessage.intro"),
       "",
-      t("quote.waMessage.company", { company: answers.company.trim() }),
-      t("quote.waMessage.profile", { profile: profileLabel }),
       t("quote.waMessage.project", { type: projectLabel }),
-      t("quote.waMessage.deadline", { deadline: deadlineLabel }),
-      t("quote.waMessage.email", { email: answers.email.trim() }),
+      t("quote.waMessage.profile", { profile: profileLabel }),
       t("quote.waMessage.phone", { phone: fullPhone }),
+      t("quote.waMessage.email", { email: answers.email.trim() }),
+      t("quote.waMessage.deadline", { deadline: deadlineLabel }),
       "",
       t("quote.waMessage.about"),
       answers.about.trim(),
@@ -469,24 +475,24 @@ function QuoteDialog({
 
   const stepTitle =
     step === 0
-      ? t("quote.project.title")
+      ? t("quote.contact.title")
       : step === 1
         ? t("quote.profile.title")
         : step === 2
-          ? t("quote.deadline.title")
+          ? t("quote.company.title")
           : step === 3
-            ? t("quote.about.title")
-            : t("quote.details.title");
+            ? t("quote.project.title")
+            : t("quote.deadline.title");
   const stepLead =
     step === 0
-      ? t("quote.project.lead")
+      ? t("quote.contact.lead")
       : step === 1
         ? t("quote.profile.lead")
         : step === 2
-          ? t("quote.deadline.lead")
+          ? t("quote.company.lead")
           : step === 3
-            ? t("quote.about.lead")
-            : t("quote.details.lead");
+            ? t("quote.project.lead")
+            : t("quote.deadline.lead");
 
   return createPortal(
     <AnimatePresence>
@@ -496,7 +502,7 @@ function QuoteDialog({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#0c0c0c]/65 p-3 backdrop-blur-md sm:items-center sm:p-6"
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#0c0c0c]/65 p-2 backdrop-blur-md sm:items-center sm:p-6"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) close();
           }}
@@ -511,7 +517,7 @@ function QuoteDialog({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative max-h-[calc(100dvh-24px)] w-full max-w-[680px] overflow-y-auto rounded-[28px] border border-line bg-surface shadow-[var(--vt-shadow-pop)] outline-none sm:max-h-[calc(100dvh-48px)]"
+            className="relative max-h-[calc(100dvh-16px)] w-full max-w-[760px] overflow-y-auto rounded-[28px] border border-line bg-surface shadow-[var(--vt-shadow-pop)] outline-none sm:max-h-[calc(100dvh-40px)]"
           >
             {/* Filete dourado no topo, assinatura da marca */}
             <div
@@ -527,7 +533,7 @@ function QuoteDialog({
               <X className="h-4 w-4" />
             </button>
 
-            <div className="p-5 pt-7 sm:p-8 sm:pt-9">
+            <div className="p-5 pt-7 sm:p-10 sm:pt-11">
               {step < DONE_STEP ? (
                 <>
                   {/* Indicador numerado das etapas */}
@@ -596,6 +602,307 @@ function QuoteDialog({
 
                         <div className="mt-6">
                           {step === 0 && (
+                            <div className="grid gap-5 sm:grid-cols-2">
+                              <div className="sm:col-span-2">
+                                <label className={labelCls} htmlFor="quote-name">
+                                  {t("quote.contact.nameLabel")}
+                                </label>
+                                <input
+                                  id="quote-name"
+                                  required
+                                  value={answers.name}
+                                  onChange={(e) => set("name", e.target.value)}
+                                  onBlur={() =>
+                                    setTouched((v) => ({ ...v, name: true }))
+                                  }
+                                  placeholder={t("quote.contact.namePlaceholder")}
+                                  className={fieldCls(
+                                    !!showError("name", nameError, contactAttempted)
+                                  )}
+                                  autoComplete="name"
+                                  aria-invalid={
+                                    !!showError("name", nameError, contactAttempted)
+                                  }
+                                  aria-describedby={
+                                    showError("name", nameError, contactAttempted)
+                                      ? "quote-name-error"
+                                      : undefined
+                                  }
+                                />
+                                <FieldError
+                                  id="quote-name-error"
+                                  message={showError(
+                                    "name",
+                                    nameError,
+                                    contactAttempted
+                                  )}
+                                />
+                              </div>
+                              <div>
+                                <label className={labelCls} htmlFor="quote-phone">
+                                  {t("quote.contact.phoneLabel")}
+                                </label>
+                                <div className="flex gap-2">
+                                  <input
+                                    id="quote-country-code"
+                                    type="tel"
+                                    required={PHONE_REQUIRED}
+                                    value={answers.countryCode}
+                                    onChange={(e) => {
+                                      const code = maskCountryCode(e.target.value);
+                                      set("countryCode", code);
+                                      set("phone", maskPhone(answers.phone, code));
+                                    }}
+                                    onBlur={() =>
+                                      setTouched((v) => ({ ...v, phone: true }))
+                                    }
+                                    aria-label={t("quote.contact.countryCodeLabel")}
+                                    style={{ width: 76 }}
+                                    className={`${fieldCls(
+                                      !!showError(
+                                        "phone",
+                                        phoneError,
+                                        contactAttempted
+                                      )
+                                    )} shrink-0 px-2 text-center`}
+                                    autoComplete="tel-country-code"
+                                    inputMode="tel"
+                                    aria-invalid={
+                                      !!showError(
+                                        "phone",
+                                        phoneError,
+                                        contactAttempted
+                                      )
+                                    }
+                                  />
+                                  <input
+                                    id="quote-phone"
+                                    type="tel"
+                                    required={PHONE_REQUIRED}
+                                    value={answers.phone}
+                                    onChange={(e) =>
+                                      set(
+                                        "phone",
+                                        maskPhone(
+                                          e.target.value,
+                                          answers.countryCode
+                                        )
+                                      )
+                                    }
+                                    onBlur={() =>
+                                      setTouched((v) => ({ ...v, phone: true }))
+                                    }
+                                    placeholder={t("quote.contact.phonePlaceholder")}
+                                    className={`${fieldCls(
+                                      !!showError(
+                                        "phone",
+                                        phoneError,
+                                        contactAttempted
+                                      )
+                                    )} min-w-0 flex-1`}
+                                    autoComplete="tel"
+                                    inputMode="tel"
+                                    aria-invalid={
+                                      !!showError(
+                                        "phone",
+                                        phoneError,
+                                        contactAttempted
+                                      )
+                                    }
+                                    aria-describedby={
+                                      showError(
+                                        "phone",
+                                        phoneError,
+                                        contactAttempted
+                                      )
+                                        ? "quote-phone-error"
+                                        : undefined
+                                    }
+                                  />
+                                </div>
+                                <FieldError
+                                  id="quote-phone-error"
+                                  message={showError(
+                                    "phone",
+                                    phoneError,
+                                    contactAttempted
+                                  )}
+                                />
+                              </div>
+                              <div>
+                                <label className={labelCls} htmlFor="quote-email">
+                                  {t("quote.contact.emailLabel")}
+                                </label>
+                                <input
+                                  id="quote-email"
+                                  type="email"
+                                  required={EMAIL_REQUIRED}
+                                  value={answers.email}
+                                  onChange={(e) => set("email", e.target.value)}
+                                  onBlur={() =>
+                                    setTouched((v) => ({ ...v, email: true }))
+                                  }
+                                  placeholder={t("quote.contact.emailPlaceholder")}
+                                  className={fieldCls(
+                                    !!showError(
+                                      "email",
+                                      emailError,
+                                      contactAttempted
+                                    )
+                                  )}
+                                  autoComplete="email"
+                                  inputMode="email"
+                                  aria-invalid={
+                                    !!showError(
+                                      "email",
+                                      emailError,
+                                      contactAttempted
+                                    )
+                                  }
+                                  aria-describedby={
+                                    showError(
+                                      "email",
+                                      emailError,
+                                      contactAttempted
+                                    )
+                                      ? "quote-email-error"
+                                      : undefined
+                                  }
+                                />
+                                <FieldError
+                                  id="quote-email-error"
+                                  message={showError(
+                                    "email",
+                                    emailError,
+                                    contactAttempted
+                                  )}
+                                />
+                              </div>
+                            </div>
+                          )}
+
+                          {step === 1 && (
+                            <div className="grid gap-3 sm:grid-cols-2">
+                              {profileOptions.map((option) => (
+                                <OptionCard
+                                  key={option.id}
+                                  title={option.title}
+                                  desc={option.desc}
+                                  selected={answers.profile === option.id}
+                                  onSelect={() => set("profile", option.id)}
+                                />
+                              ))}
+                            </div>
+                          )}
+
+                          {step === 2 && (
+                            <div className="grid gap-5">
+                              <div>
+                                <label
+                                  className={labelCls}
+                                  htmlFor="quote-company"
+                                >
+                                  {t("quote.company.companyLabel")}
+                                </label>
+                                <input
+                                  id="quote-company"
+                                  required
+                                  value={answers.company}
+                                  onChange={(e) => set("company", e.target.value)}
+                                  onBlur={() =>
+                                    setTouched((v) => ({ ...v, company: true }))
+                                  }
+                                  placeholder={t(
+                                    "quote.company.companyPlaceholder"
+                                  )}
+                                  className={fieldCls(
+                                    !!showError(
+                                      "company",
+                                      companyError,
+                                      companyAttempted
+                                    )
+                                  )}
+                                  autoComplete="organization"
+                                  aria-invalid={
+                                    !!showError(
+                                      "company",
+                                      companyError,
+                                      companyAttempted
+                                    )
+                                  }
+                                  aria-describedby={
+                                    showError(
+                                      "company",
+                                      companyError,
+                                      companyAttempted
+                                    )
+                                      ? "quote-company-error"
+                                      : undefined
+                                  }
+                                />
+                                <FieldError
+                                  id="quote-company-error"
+                                  message={showError(
+                                    "company",
+                                    companyError,
+                                    companyAttempted
+                                  )}
+                                />
+                              </div>
+                              <div>
+                                <label className={labelCls} htmlFor="quote-about">
+                                  {t("quote.company.aboutLabel")}
+                                </label>
+                                <textarea
+                                  id="quote-about"
+                                  rows={5}
+                                  required
+                                  value={answers.about}
+                                  onChange={(e) => set("about", e.target.value)}
+                                  onBlur={() =>
+                                    setTouched((v) => ({ ...v, about: true }))
+                                  }
+                                  placeholder={t("quote.company.aboutPlaceholder")}
+                                  className={`${fieldCls(
+                                    !!showError(
+                                      "about",
+                                      aboutError,
+                                      companyAttempted
+                                    )
+                                  )} resize-none leading-relaxed`}
+                                  aria-invalid={
+                                    !!showError(
+                                      "about",
+                                      aboutError,
+                                      companyAttempted
+                                    )
+                                  }
+                                  aria-describedby={
+                                    showError(
+                                      "about",
+                                      aboutError,
+                                      companyAttempted
+                                    )
+                                      ? "quote-about-error"
+                                      : undefined
+                                  }
+                                />
+                                <FieldError
+                                  id="quote-about-error"
+                                  message={showError(
+                                    "about",
+                                    aboutError,
+                                    companyAttempted
+                                  )}
+                                />
+                                <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted">
+                                  {t("quote.company.aboutHint")}
+                                </p>
+                              </div>
+                            </div>
+                          )}
+
+                          {step === 3 && (
                             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                               {types.map((type) => (
                                 <OptionCard
@@ -616,264 +923,27 @@ function QuoteDialog({
                             </div>
                           )}
 
-                          {step === 1 && (
+                          {step === 4 && (
                             <>
-                              <div className="grid gap-3 sm:grid-cols-2">
-                                {profileOptions.map((option) => (
+                              <div className="grid grid-cols-2 gap-3">
+                                {deadlineOptions.map((option, i) => (
                                   <OptionCard
                                     key={option.id}
                                     title={option.title}
                                     desc={option.desc}
-                                    selected={answers.profile === option.id}
-                                    onSelect={() => set("profile", option.id)}
+                                    selected={answers.deadline === option.id}
+                                    onSelect={() => set("deadline", option.id)}
+                                    className={
+                                      i === deadlineOptions.length - 1
+                                        ? "col-span-2"
+                                        : ""
+                                    }
                                   />
                                 ))}
                               </div>
-                            </>
-                          )}
-
-                          {step === 2 && (
-                            <div className="grid grid-cols-2 gap-3">
-                              {deadlineOptions.map((option) => (
-                                <OptionCard
-                                  key={option.id}
-                                  title={option.title}
-                                  desc={option.desc}
-                                  selected={answers.deadline === option.id}
-                                  onSelect={() => set("deadline", option.id)}
-                                />
-                              ))}
-                            </div>
-                          )}
-
-                          {step === 3 && (
-                            <div>
-                              <label className={labelCls} htmlFor="quote-about">
-                                {t("quote.about.label")}
-                              </label>
-                              <textarea
-                                id="quote-about"
-                                rows={6}
-                                required
-                                value={answers.about}
-                                onChange={(e) => set("about", e.target.value)}
-                                onBlur={() =>
-                                  setTouched((v) => ({ ...v, about: true }))
-                                }
-                                placeholder={t("quote.about.placeholder")}
-                                className={`${fieldCls(
-                                  !!(
-                                    (aboutAttempted || touched.about) &&
-                                    aboutError
-                                  )
-                                )} resize-none leading-relaxed`}
-                                aria-invalid={
-                                  !!(
-                                    (aboutAttempted || touched.about) &&
-                                    aboutError
-                                  )
-                                }
-                                aria-describedby={
-                                  (aboutAttempted || touched.about) && aboutError
-                                    ? "quote-about-error"
-                                    : undefined
-                                }
-                              />
-                              <FieldError
-                                id="quote-about-error"
-                                message={
-                                  aboutAttempted || touched.about
-                                    ? aboutError
-                                    : undefined
-                                }
-                              />
-                              <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted">
-                                {t("quote.about.hint")}
-                              </p>
-                            </div>
-                          )}
-
-                          {step === 4 && (
-                            <>
-                              <div className="grid gap-5 sm:grid-cols-2">
-                                <div>
-                                  <label className={labelCls} htmlFor="quote-name">
-                                    {t("quote.details.nameLabel")}
-                                  </label>
-                                  <input
-                                    id="quote-name"
-                                    required
-                                    value={answers.name}
-                                    onChange={(e) => set("name", e.target.value)}
-                                    onBlur={() =>
-                                      setTouched((v) => ({ ...v, name: true }))
-                                    }
-                                    placeholder={t("quote.details.namePlaceholder")}
-                                    className={fieldCls(!!showError("name", nameError))}
-                                    autoComplete="name"
-                                    aria-invalid={!!showError("name", nameError)}
-                                    aria-describedby={
-                                      showError("name", nameError)
-                                        ? "quote-name-error"
-                                        : undefined
-                                    }
-                                  />
-                                  <FieldError
-                                    id="quote-name-error"
-                                    message={showError("name", nameError)}
-                                  />
-                                </div>
-                                <div>
-                                  <label
-                                    className={labelCls}
-                                    htmlFor="quote-company"
-                                  >
-                                    {t("quote.details.companyLabel")}
-                                  </label>
-                                  <input
-                                    id="quote-company"
-                                    required
-                                    value={answers.company}
-                                    onChange={(e) =>
-                                      set("company", e.target.value)
-                                    }
-                                    onBlur={() =>
-                                      setTouched((v) => ({
-                                        ...v,
-                                        company: true,
-                                      }))
-                                    }
-                                    placeholder={t(
-                                      "quote.details.companyPlaceholder"
-                                    )}
-                                    className={fieldCls(
-                                      !!showError("company", companyError)
-                                    )}
-                                    autoComplete="organization"
-                                    aria-invalid={
-                                      !!showError("company", companyError)
-                                    }
-                                    aria-describedby={
-                                      showError("company", companyError)
-                                        ? "quote-company-error"
-                                        : undefined
-                                    }
-                                  />
-                                  <FieldError
-                                    id="quote-company-error"
-                                    message={showError("company", companyError)}
-                                  />
-                                </div>
-                                <div>
-                                  <label className={labelCls} htmlFor="quote-email">
-                                    {t("quote.details.emailLabel")}
-                                  </label>
-                                  <input
-                                    id="quote-email"
-                                    type="email"
-                                    required={EMAIL_REQUIRED}
-                                    value={answers.email}
-                                    onChange={(e) => set("email", e.target.value)}
-                                    onBlur={() =>
-                                      setTouched((v) => ({ ...v, email: true }))
-                                    }
-                                    placeholder={t("quote.details.emailPlaceholder")}
-                                    className={fieldCls(
-                                      !!showError("email", emailError)
-                                    )}
-                                    autoComplete="email"
-                                    inputMode="email"
-                                    aria-invalid={!!showError("email", emailError)}
-                                    aria-describedby={
-                                      showError("email", emailError)
-                                        ? "quote-email-error"
-                                        : undefined
-                                    }
-                                  />
-                                  <FieldError
-                                    id="quote-email-error"
-                                    message={showError("email", emailError)}
-                                  />
-                                </div>
-                                <div>
-                                  <label className={labelCls} htmlFor="quote-phone">
-                                    {t("quote.details.phoneLabel")}
-                                  </label>
-                                  <div className="flex gap-2">
-                                    <input
-                                      id="quote-country-code"
-                                      type="tel"
-                                      required={PHONE_REQUIRED}
-                                      value={answers.countryCode}
-                                      onChange={(e) => {
-                                        const code = maskCountryCode(
-                                          e.target.value
-                                        );
-                                        set("countryCode", code);
-                                        set(
-                                          "phone",
-                                          maskPhone(answers.phone, code)
-                                        );
-                                      }}
-                                      onBlur={() =>
-                                        setTouched((v) => ({
-                                          ...v,
-                                          phone: true,
-                                        }))
-                                      }
-                                      aria-label={t(
-                                        "quote.details.countryCodeLabel"
-                                      )}
-                                      style={{ width: 76 }}
-                                      className={`${fieldCls(
-                                        !!showError("phone", phoneError)
-                                      )} shrink-0 px-2 text-center`}
-                                      autoComplete="tel-country-code"
-                                      inputMode="tel"
-                                      aria-invalid={
-                                        !!showError("phone", phoneError)
-                                      }
-                                    />
-                                    <input
-                                      id="quote-phone"
-                                      type="tel"
-                                      required={PHONE_REQUIRED}
-                                      value={answers.phone}
-                                      onChange={(e) =>
-                                        set(
-                                          "phone",
-                                          maskPhone(
-                                            e.target.value,
-                                            answers.countryCode
-                                          )
-                                        )
-                                      }
-                                    onBlur={() =>
-                                      setTouched((v) => ({ ...v, phone: true }))
-                                    }
-                                    placeholder={t("quote.details.phonePlaceholder")}
-                                    className={fieldCls(
-                                      !!showError("phone", phoneError)
-                                    )}
-                                    autoComplete="tel"
-                                    inputMode="tel"
-                                    aria-invalid={!!showError("phone", phoneError)}
-                                    aria-describedby={
-                                        showError("phone", phoneError)
-                                          ? "quote-phone-error"
-                                          : undefined
-                                      }
-                                    />
-                                  </div>
-                                  <FieldError
-                                    id="quote-phone-error"
-                                    message={showError("phone", phoneError)}
-                                  />
-                                </div>
-                              </div>
                               <p className="mt-6 flex items-start gap-2.5 rounded-xl border border-line bg-raise px-4 py-3.5 text-[12.5px] leading-relaxed text-muted">
                                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold-text" />
-                                {t("quote.details.privacyNote")}
+                                {t("quote.contact.privacyNote")}
                               </p>
                             </>
                           )}
