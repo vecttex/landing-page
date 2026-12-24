@@ -94,34 +94,40 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
     "group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[14px] font-semibold tracking-[-0.01em] transition-all duration-300";
   const rotulo = `Assinar o ${plano.nome.replace("Plano ", "")}`;
 
-  if (plano.id === "completo") {
-    return (
-      <a
-        href={LINKS_ASSINATURA.completo}
-        target="_blank"
-        rel="noreferrer"
-        className={`${cls} btn-glow bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
-      >
-        {rotulo}
-        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-      </a>
-    );
-  }
-
   return (
     <>
-      <button
-        type="button"
-        onClick={() => {
-          setPasso(1);
-          setAprovado(false);
-          setAberto(true);
-        }}
-        className={`${cls} btn-glow bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
-      >
-        {rotulo}
-        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-      </button>
+      {plano.id === "completo" ? (
+        /* Completo é uma etapa só: assinar abre o Asaas em outra aba e
+           a página já fica aguardando a confirmação, igual ao fim do
+           fluxo do Essencial. */
+        <a
+          href={LINKS_ASSINATURA.completo}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => {
+            setPasso(3);
+            setAprovado(false);
+            setAberto(true);
+          }}
+          className={`${cls} btn-glow bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
+        >
+          {rotulo}
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+        </a>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            setPasso(1);
+            setAprovado(false);
+            setAberto(true);
+          }}
+          className={`${cls} btn-glow bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-2 active:scale-[0.98]`}
+        >
+          {rotulo}
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+        </button>
+      )}
 
       {aberto &&
         createPortal(
@@ -129,7 +135,7 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
           className={`fixed inset-0 z-[70] flex items-end justify-center p-4 sm:items-center ${aprovado ? "bg-ink/55 backdrop-blur-xl" : "bg-ink/70 backdrop-blur-sm"}`}
           role="dialog"
           aria-modal="true"
-          aria-label="Como funciona o Plano Essencial"
+          aria-label={`Como funciona o ${plano.nome}`}
           onClick={() => setAberto(false)}
         >
           <div
@@ -139,7 +145,7 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
             {!aprovado && (
             <div className="flex items-start justify-between gap-4">
               <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
-                Plano Essencial
+                {plano.nome}
               </h3>
               <button
                 type="button"
@@ -218,7 +224,7 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
                     Pagamento aprovado!
                   </p>
                   <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/85 drop-shadow" style={{ animation: "vt-up .6s .6s ease both" }}>
-                    Plano Essencial ativado. A gente já começa a colocar o
+                    {plano.nome} ativado. A gente já começa a colocar o
                     seu site no ar e te chama no WhatsApp.
                   </p>
                   <button
@@ -237,8 +243,9 @@ function BotaoAssinar({ plano }: { plano: Plano }) {
                     Aguardando a confirmação do pagamento…
                   </p>
                   <p className="mt-2 text-[14px] leading-relaxed text-muted">
-                    Terminou de pagar a mensalidade na aba do Asaas? Volta
-                    aqui e confirma.
+                    {plano.id === "completo"
+                      ? "Terminou de assinar na aba do Asaas? Volta aqui e confirma."
+                      : "Terminou de pagar a mensalidade na aba do Asaas? Volta aqui e confirma."}
                   </p>
                   <button
                     type="button"
